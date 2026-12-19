@@ -5,6 +5,7 @@ import { describeFactoryTile, setupFactory, updateFactory, factoryGuide } from '
 import { setupRecycling, updateRecycling, describeRecyclingTile, recyclingGuide } from './recycling-ui.js';
 import { setupLayout, updateLayout, layoutGuide } from './layout-ui.js';
 import {setupConveyors,updateConveyors,conveyorGuide} from './conveyor-ui.js';
+import { requestGame, startupError, startupMessage } from './transport.js';
 
 const $ = id => document.getElementById(id);
 const STORAGE_KEY = 'sprout.save.v2';
@@ -27,13 +28,10 @@ const renderer = new FarmRenderer($('farm-canvas'), (x, y) => { selected = { x, 
 const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 
 async function api(path, payload, signal) {
-  const response = await fetch(`/api/${path}`, payload === undefined ? { signal } : {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal,
-  });
-  const data = await response.json();
-  if (!response.ok) {
+  const [status, data] = await requestGame(path, payload, signal);
+  if (status >= 400) {
     const error = new Error(data.error || 'The farm could not process that request.');
-    error.status = response.status;
+    error.status = status;
     throw error;
   }
   return data;
@@ -758,12 +756,12 @@ async function boot() {
     save();
   } catch (error) {
     $('connection-error').hidden = false;
-    $('connection-error').textContent = 'Could not load your farm. Keep python3 run.py running, then reload this page.';
+    $('connection-error').textContent = startupError;
     $('runtime-status').textContent = 'Python connection unavailable';
     $('save-status').textContent = 'Farm unavailable';
     log(error.message, 'error');
   }
 }
 
-setMode('loading', 'Connecting to Python…');
+setMode('loading', startupMessage);
 boot();

@@ -46,10 +46,10 @@ Build a browser game in an initially empty repository where the player automates
 
 ## Boundaries and quality
 
-- Python 3.10+ standard library backend; HTML, CSS, and JavaScript browser client; no install-time or runtime third-party dependency.
+- Python 3.10+ standard library backend and HTML, CSS, and JavaScript browser client. Local play has no third-party dependencies. Hosted single-player uses a pinned browser Python runtime and the same game API and save format.
 - Script evaluation must use an allowlisted AST interpreter, never `eval` or `exec`. No imports, attributes, file/network/process access, or unrestricted host objects.
 - Bounded request size, source length, syntax-tree size/depth, operations, call depth, numeric/string/list sizes, actions, and output prevent ordinary accidental runaway scripts.
-- The server is local development software bound to loopback. Public deployment needs a separate threat review, a production server, authentication/rate limits, and process isolation.
+- The development server binds to loopback. The hosted build must serve static files and perform simulation in the player's browser. See [hosting](HOSTING.md).
 - Single-player saves are editable browser data, not an anti-cheat boundary. No accounts, multiplayer, cloud sync, idle/offline growth, packages, or unrestricted Python in version 1.
 
 ## Definition of done

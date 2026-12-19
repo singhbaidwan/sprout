@@ -10,3 +10,5 @@ venv/
 .env
 .env.*
 !.env.example
+/dist/
+/.hosting-cache/

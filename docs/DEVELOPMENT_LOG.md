@@ -442,3 +442,21 @@ Continued from published stock-target milestone `f4980cc` on clean `main`. Selec
 ### Remaining scope
 
 The dispatcher chooses only sale versus bread storage from one oven. General-purpose junctions, branch ratios, more machines, power, recycling branches and new scored scenarios remain separate proposals. Stored bread is delivered later using existing drone cargo commands; there is no hidden chest→depot teleport. Older conveyor examples assume Sell, and manual-transfer tutorials still require conveyors paused.
+
+## 2026-12-19 — ChatGPT Sites release
+
+### Scope and decisions
+
+The owner requested that Sprout be made playable on ChatGPT Sites. The [Sites guide](https://learn.chatgpt.com/docs/sites) supports importing compatible games. The supported static deployment keeps all simulation in a browser worker and lets the Python development server stay loopback-only. The Site uses owner-only access and an independent Sites source repository.
+
+### Implemented work
+
+- Moved stateless game operations into `farm/api.py` so the HTTP server and browser worker share bootstrap data, save validation, API request limits, and the bounded Python interpreter.
+- Added a static builder and hosted transport under `hosting/`. The builder packages the existing frontend, both campaigns, examples, and the pinned Pyodide runtime with license notices. Runtime downloads and build output are ignored by Git.
+- Published [Sprout on ChatGPT Sites](https://sprout-automation-farm.futurebramble128.chatgpt.site) and confirmed a successful production deployment for Site source commit `0069d2d332c8481385703fa2951fd3855fbc7e3e`. Added [build and release steps](HOSTING.md).
+
+### Verification
+
+- All 192 Python tests passed on Python 3.12.16 in 126.114 seconds, including local HTTP integration. All three JavaScript suites and module syntax checks passed.
+- The static preview harvested three crops in Home farm, restored progress on reload, and delivered four loaves in The Breadworks. A paused two-drone program reloaded at tick 61 and stepped to tick 62. Browser warnings and errors were absent during the checkpoint test.
+- The deployed URL opened on the private ChatGPT sign-in page. Gameplay was exercised on the matching static preview. Each origin has its own saves, which can be transferred through the existing JSON export and import controls.

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Sprout is a local Python application with a browser UI. It uses no third-party packages, network services, generated image assets, or build tooling.
+Sprout is a Python application with a browser UI. Local play uses the Python standard library. The static build for ChatGPT Sites runs the same game API in a Pyodide worker with no remote game API.
 
 ```text
 Browser                                  Python process (127.0.0.1)
@@ -41,7 +41,9 @@ farm.js: responsive canvas world        POST /api/run → interpreter → Farm /
 | `farm/team.py` | Two-controller planning, shared-resource arbitration, one world tick, versioned team continuation. |
 | `farm/continuous.py` | Compile validated syntax to bounded instructions; one-action scheduling and typed portable continuations. |
 | `farm/interpreter.py` | Python AST validation, expression/statement interpretation, resource budgets, action frames, errors. |
-| `farm/server.py` | Explicit static asset allowlist and JSON endpoints, request/origin/host checks. |
+| `farm/api.py` | Bootstrap, stateless game operations, JSON input limits, and the browser worker entry point. |
+| `farm/server.py` | Loopback HTTP transport, explicit static asset allowlist, and request/origin/host checks. |
+| `hosting/` | Static build, pinned Python runtime, worker, and browser transport for ChatGPT Sites. |
 | `static/index.html` | Semantic game workbench, controls, dialogs, canvas, editor. |
 | `static/style.css` | Responsive visual system and reduced-motion preferences. |
 | `static/app.js` | API client, editor highlighting/indentation, playback state machine, saves, examples, guides. |
@@ -137,7 +139,7 @@ Saves belong to the browser origin, so `localhost`, `127.0.0.1`, and different p
 
 Python's standard-library server is suitable for this local prototype; it is explicitly not intended for production hosting. See the official [http.server documentation](https://docs.python.org/3/library/http.server.html). The interpreter uses Python's [AST library](https://docs.python.org/3/library/ast.html) for parsing, then evaluates only its own allowlist. Bounded execution is defense against ordinary runaway scripts; it is not a claim of hardened multi-tenant isolation.
 
-For public hosting, introduce a production HTTP layer, isolated worker processes with OS resource limits, authentication, CSRF protections appropriate to the deployment, per-user request limits, durable state, and a security review. Keep engine rules separate from that infrastructure.
+The [ChatGPT Sites build](HOSTING.md) serves static assets. A dedicated browser worker loads the game package and invokes `farm.api.browser_request` with JSON text. The worker uses the same validators, state transitions and interpreter quotas as the HTTP transport. Code and saves live on the player's device. A separate server-based multiplayer architecture would require its own security and isolation design.
 
 Add crops and missions in `engine.py`, update renderer visuals and workshop metadata, and extend tests and guides together. If save structure changes, increment its version and implement an explicit migration.
 

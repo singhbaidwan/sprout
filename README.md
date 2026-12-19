@@ -2,7 +2,9 @@
 
 **Write Python. Fly your drone. Grow an automated farm.**
 
-Sprout is a playable, single-player browser game with a Python simulation. Write a short program, watch your drone work, earn harvest income, and improve your routine. The project runs locally with **no third-party dependencies**.
+Sprout is a playable, single-player browser game with a Python simulation. Write a short program, watch your drone work, earn harvest income, and improve your routine. Local play requires **no third-party dependencies**. The [ChatGPT Sites build](docs/HOSTING.md) runs the same Python simulation in your browser.
+
+[Play Sprout on ChatGPT Sites](https://sprout-automation-farm.futurebramble128.chatgpt.site) · Private release. Sign in with the owning ChatGPT account.
 
 **Status:** two playable chapters. Start with Home farm, then build a working wheat → flour → bread production line in **The Breadworks**. Breadworks includes an optional two-drone team, three reproducible challenges, an efficiency dashboard, optional residue → compost → fertilizer production, saved workshop layouts, programmable bakery conveyors, stock targets, and sale/storage bread dispatch. The [roadmap](docs/ROADMAP.md) distinguishes implemented mechanics from proposed splitters and power.
 
@@ -139,15 +141,15 @@ Both the simulation and script interpreter are written in Python. Player program
 
 **Bounded run** allows up to **400 drone actions** and **20,000 interpreter operations**. **Continuous** executes one action per request with a fresh 20,000-operation quota and a bounded portable checkpoint. Computation-only infinite loops, excessive output, and oversized values stop with an error. See the [full language and command reference](docs/PLAYER_GUIDE.md).
 
-In Bounded run, the server simulates a bounded run and returns action frames; the browser plays them back. Pause freezes playback, and Stop keeps only the actions already displayed. Variables reset on the next run, while farm progress persists.
+In Bounded run, the Python runtime simulates a bounded run and returns action frames for playback. Pause freezes playback, and Stop keeps only the actions already displayed. Variables reset on the next run, while farm progress persists.
 
-## Saves and local hosting
+## Saves and hosting
 
 Progress lives in browser storage on this device. Refreshing restores displayed actions and editor text. Continuous controllers restore paused with their variables and program position; bounded playback queues are discarded. Reset requires an in-game confirmation.
 
-Use the same URL consistently: `localhost`, `127.0.0.1`, and different ports have separate saves. Use **Export save** for a portable JSON copy and **Import save** to restore it. Imports are validated before confirmation and retain a device-local backup. Original version 1 saves migrate automatically. Browser data removal can erase progress. There are no accounts or cloud backups yet.
+Each site address has its own browser storage, including localhost and ChatGPT Sites. Use **Export save** for a portable JSON copy and **Import save** to transfer it. Imports are validated before confirmation and retain a device-local backup. Original version 1 saves migrate automatically. Browser data removal can erase progress.
 
-The server binds to loopback and is intended for local play. Publishing this repository does **not** deploy the game. GitHub Pages alone cannot run its Python API; public hosting requires a production server and isolated script execution. See [architecture and deployment boundaries](docs/ARCHITECTURE.md).
+The local Python server binds to loopback. Releases on ChatGPT Sites use a separate static build that runs Python in a browser worker. See the [hosting guide](docs/HOSTING.md) for build, preview, and publishing steps.
 
 ## Development and tests
 

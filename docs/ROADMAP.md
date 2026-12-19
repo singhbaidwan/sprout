@@ -54,7 +54,7 @@ The game now poses several distinct problems: a full drone cannot harvest; a ful
 | --- | --- | --- |
 | 4 — Logistics and building | Two-drone teams and efficiency scenarios delivered; existing machine layouts delivered; bakery conveyors delivered; stock targets delivered; bread dispatch delivered; next consider general junctions, ratios and extra machines. Physical movement conflicts are optional future scope. | Controllers cooperate without duplicate items, permanent starvation, or double-speed world time. Blueprints preserve validated layouts. |
 | 5 — Deeper production | Residue/compost/fertilizer delivered; later consider power, research, additional recipes, varied contracts and broader utilization graphs. | Players can see a bottleneck, change code, and measure improved output. |
-| 6 — Scale and sharing | Larger maps, script/blueprint sharing, performance profiling, then optional accounts and hosting. | Representative worlds meet performance budgets; public execution has an isolated deployment design. |
+| 6 — Scale and sharing | Static single-player hosting on ChatGPT Sites delivered. Larger maps, script/blueprint sharing, performance profiling and optional accounts remain proposals. | Representative worlds meet performance budgets and player saves remain portable. |
 
 These are independent milestones requiring scope decisions, rather than a promise to implement everything in sequence immediately. Completed authorized milestones are verified, documented, committed, and pushed before the next begins.
 
@@ -91,7 +91,7 @@ Classic harvests sell immediately and classic scripts assume wrapped edges. Keep
 | Carrots | Washing → packing → delivery | Balance two lines supplying the same depot. |
 | Biomass | Fuel → generator → machine power | Prioritize machines when energy is scarce. |
 
-Other useful work: collect balancing feedback, improve editor diagnostics, add automated browser regression coverage, test more browsers and text zoom, and audit keyboard/screen-reader interactions. Public hosting requires a production server and isolated execution; GitHub Pages cannot run the existing Python API.
+Other useful work: collect balancing feedback, improve editor diagnostics, add automated browser regression coverage, test more browsers and text zoom, and audit keyboard/screen-reader interactions. The [hosting guide](HOSTING.md) describes the static single-player build.
 
 ## Growing-system direction
 

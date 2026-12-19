@@ -1,6 +1,6 @@
 # Play Sprout on ChatGPT Sites
 
-[Open Sprout on ChatGPT Sites](https://sprout-automation-farm.futurebramble128.chatgpt.site). The Site uses the owner's ChatGPT access. Open it, choose a chapter, and press **Run code** to try the starter program.
+[Open Sprout on ChatGPT Sites](https://sprout-automation-farm.futurebramble128.chatgpt.site). Anyone with the link can play without signing in. Choose a chapter and press **Run code** to try the starter program.
 
 Both chapters, all execution modes, challenges, and workshop settings use the same game code as local play. The first visit downloads a roughly 14 MB browser Python runtime and game build. Progress is saved in the browser for that Site address. To move your farm from localhost, choose **Export save** there and **Import save** on the Site.
 

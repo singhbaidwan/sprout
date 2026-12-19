@@ -4,7 +4,7 @@
 
 Sprout is a playable, single-player browser game with a Python simulation. Write a short program, watch your drone work, earn harvest income, and improve your routine. Local play requires **no third-party dependencies**. The [ChatGPT Sites build](docs/HOSTING.md) runs the same Python simulation in your browser.
 
-[Play Sprout on ChatGPT Sites](https://sprout-automation-farm.futurebramble128.chatgpt.site) · Private release. Sign in with the owning ChatGPT account.
+[Play Sprout on ChatGPT Sites](https://sprout-automation-farm.futurebramble128.chatgpt.site). Anyone with the link can play without signing in.
 
 **Status:** two playable chapters. Start with Home farm, then build a working wheat → flour → bread production line in **The Breadworks**. Breadworks includes an optional two-drone team, three reproducible challenges, an efficiency dashboard, optional residue → compost → fertilizer production, saved workshop layouts, programmable bakery conveyors, stock targets, and sale/storage bread dispatch. The [roadmap](docs/ROADMAP.md) distinguishes implemented mechanics from proposed splitters and power.
 

@@ -460,3 +460,8 @@ The owner requested that Sprout be made playable on ChatGPT Sites. The [Sites gu
 - All 192 Python tests passed on Python 3.12.16 in 126.114 seconds, including local HTTP integration. All three JavaScript suites and module syntax checks passed.
 - The static preview harvested three crops in Home farm, restored progress on reload, and delivered four loaves in The Breadworks. A paused two-drone program reloaded at tick 61 and stepped to tick 62. Browser warnings and errors were absent during the checkpoint test.
 - The deployed URL opened on the private ChatGPT sign-in page. Gameplay was exercised on the matching static preview. Each origin has its own saves, which can be transferred through the existing JSON export and import controls.
+
+### Public access
+
+- Reviewed the GitHub release commit and tracked tree, Site source commit, and deployment archive for credentials and private files. The audit checked credential patterns and the exact publication token. The archive contained no save exports or environment files. Its Pyodide runtime matched the pinned package.
+- Changed the Site audience to public at the owner's request. Verified that anonymous requests returned the game and its WebAssembly runtime without a ChatGPT sign-in.
